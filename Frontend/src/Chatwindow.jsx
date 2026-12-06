@@ -585,7 +585,7 @@ function Chatwindow() {
                     <p className="chat-error" role="alert">{requestError.message}</p>
                 )}
 
-                <form className="inputBox" onSubmit={(event) => { event.preventDefault(); getReply(); }}>
+                <form className={`inputBox${isGuest ? " guest-input" : ""}`} onSubmit={(event) => { event.preventDefault(); getReply(); }}>
 
                     {!isGuest && <label className="image-upload-button" title="Attach images or PDFs">
                         <i className="fa-solid fa-paperclip" aria-hidden="true"></i>

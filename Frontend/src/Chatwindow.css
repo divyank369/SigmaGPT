@@ -404,6 +404,9 @@
                 0 12px 3px rgba(0, 0, 0, 0.05),
                 0 -3px 5px rgba(0, 0, 0, 0.05);
 }
+.inputBox.guest-input {
+    grid-template-columns: minmax(0, 1fr) 42px;
+}
 /* Keep attachment and submit controls in their own columns beside the message text. */
 .image-upload-button {
     position: relative;
