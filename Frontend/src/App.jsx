@@ -63,7 +63,7 @@ function App() {
 
     let content;
     if (view === "checking") {
-        content = <main className="auth-screen"><p className="auth-intro">Opening Kairos AI Chat Application…</p></main>;
+        content = <main className="auth-screen"><p className="auth-intro">Opening SigmaGPT…</p></main>;
     } else if (view === "sign-in") {
         content = <Auth
             googleEnabled={Boolean(googleClientId)}
