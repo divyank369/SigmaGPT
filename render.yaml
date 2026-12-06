@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: sigmagpt-api
+    name: sigmagpt-backend-dec06
     runtime: node
     plan: free
     branch: main
@@ -39,7 +39,7 @@ services:
       - key: VITE_API_URL
         fromService:
           type: web
-          name: sigmagpt-api
+          name: sigmagpt-backend-dec06
           envVarKey: RENDER_EXTERNAL_URL
       - key: VITE_GOOGLE_CLIENT_ID
         sync: false
