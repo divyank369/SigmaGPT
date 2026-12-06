@@ -611,7 +611,7 @@ function Chatwindow() {
                         maxLength={8000}
                         minLength={1}
                         placeholder="Ask Anything"
-                        rows={1}
+                        rows={isGuest ? 2 : 1}
                         value={prompt}
                         disabled={loading}
                         onChange={(e) => setPrompt(e.target.value)}
