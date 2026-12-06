@@ -37,6 +37,7 @@ function Chatwindow() {
     const [sendOnEnter, setSendOnEnter] = useState(() => localStorage.getItem("friendgpt-send-on-enter") !== "false");
     // Keep pending uploads local until the user sends the associated message.
     const [selectedAttachments, setSelectedAttachments] = useState([]);
+    const promptInputRef = useRef(null);
     const [preferredName, setPreferredName] = useState(user?.preferredName || "");
     const [profileStatus, setProfileStatus] = useState("");
     const [imagePrompt, setImagePrompt] = useState("");
@@ -48,6 +49,16 @@ function Chatwindow() {
     const requestInFlight = useRef(false);
     const activeThreadId = useRef(currThreadId);
     const activeRequest = useRef(null);
+
+    useEffect(() => {
+        if (!isGuest) return;
+        const textarea = promptInputRef.current;
+        if (!textarea) return;
+        textarea.style.height = "auto";
+        const nextHeight = Math.min(textarea.scrollHeight, 180);
+        textarea.style.height = `${nextHeight}px`;
+        textarea.style.overflowY = textarea.scrollHeight > 180 ? "auto" : "hidden";
+    }, [isGuest, prompt]);
 
     useEffect(() => {
         activeThreadId.current = currThreadId;
@@ -611,6 +622,7 @@ function Chatwindow() {
                         maxLength={8000}
                         minLength={1}
                         placeholder="Ask Anything"
+                        ref={promptInputRef}
                         rows={isGuest ? 2 : 1}
                         value={prompt}
                         disabled={loading}

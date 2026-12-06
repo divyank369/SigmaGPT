@@ -412,10 +412,12 @@
     flex: 1 1 auto;
     width: auto;
     min-height: 56px;
+    resize: none;
 }
 .inputBox.guest-input #submit {
     flex: 0 0 34px;
-    align-self: center;
+    align-self: flex-end;
+    margin-bottom: 10px;
 }
 /* Keep attachment and submit controls in their own columns beside the message text. */
 .image-upload-button {
