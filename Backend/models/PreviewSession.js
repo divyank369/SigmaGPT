@@ -18,7 +18,7 @@ const previewSessionSchema = new mongoose.Schema({
   }, { _id: false })], default: [] },
   repair: { type: mongoose.Schema.Types.Mixed, default: null },
   error: { type: String, default: "" },
-  expiresAt: { type: Date, required: true, index: true },
+  expiresAt: { type: Date, required: true },
   lastAccessedAt: { type: Date, required: true, default: Date.now }
 }, { timestamps: true });
 
