@@ -126,6 +126,13 @@ const startServer = async () => {
   // Create indexes used for private knowledge retrieval and attachment reference checks.
   await KnowledgeChunk.createIndexes();
   await Thread.createIndexes();
+  const previewIndexes = await PreviewSession.collection.indexes();
+  const expiresAtIndex = previewIndexes.find((index) =>
+    Object.keys(index.key || {}).length === 1 && index.key.expiresAt === 1
+  );
+  if (expiresAtIndex && expiresAtIndex.expireAfterSeconds !== 0) {
+    await PreviewSession.collection.dropIndex(expiresAtIndex.name);
+  }
   await PreviewSession.createIndexes();
   await mongoose.connection.db.collection("images.files").createIndex({ "metadata.generated": 1, uploadDate: 1 });
   await mongoose.connection.db.collection("images.files").createIndex({ "metadata.pendingExpiresAt": 1 });
