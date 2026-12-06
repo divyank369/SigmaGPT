@@ -6,7 +6,6 @@ import { apiFetch, apiUrl } from "./api";
 
 // Load Markdown and syntax-highlighting dependencies with the authenticated chat view.
 const Chat = lazy(() => import("./Chat"));
-const WebsiteBuilder = lazy(() => import("./WebsiteBuilder"));
 
 function Chatwindow() {
     const {
@@ -22,9 +21,7 @@ function Chatwindow() {
         prevChats,
         setPrevChats,
         setAllThreads,
-        setSidebarOpen,
-        websiteBuilderMode,
-        setWebsiteBuilderMode
+        setSidebarOpen
     } = useContext(MyContext);
 
     const [loading, setLoading] = useState(false);
@@ -385,7 +382,6 @@ function Chatwindow() {
             setAllThreads([]);
             setPrompt("");
             setSelectedAttachments([]);
-            setWebsiteBuilderMode(false);
             setSidebarOpen(false);
             setUser(null);
             continueAsGuest();
@@ -419,12 +415,7 @@ function Chatwindow() {
                 >
                     <i className="fa-solid fa-bars" aria-hidden="true"></i>
                 </button>
-                <span>
-                    {websiteBuilderMode ? "Website Builder" : "SigmaGPT"}
-                </span>
-                {!isGuest && <button aria-pressed={websiteBuilderMode} className="mode-toggle" onClick={() => setWebsiteBuilderMode((mode) => !mode)} type="button">
-                    {websiteBuilderMode ? "Back to chat" : "Website Builder"}
-                </button>}
+                <span>SigmaGPT</span>
 
                 {isGuest ? (
                     <button className="mode-toggle" onClick={openSignIn} type="button">Sign in</button>
@@ -581,10 +572,7 @@ function Chatwindow() {
                 </div>
             )}
 
-            {websiteBuilderMode ? (
-                <Suspense fallback={<div className="chat-loading">Loading website builder…</div>}><WebsiteBuilder /></Suspense>
-            ) : <>
-                <Suspense fallback={<div className="chat-loading">Loading conversation…</div>}><Chat /></Suspense>
+            <Suspense fallback={<div className="chat-loading">Loading conversation…</div>}><Chat /></Suspense>
 
             <ScaleLoader
                 color="#fff"
@@ -658,7 +646,6 @@ function Chatwindow() {
                 </p>
 
             </div>
-            </>}
 
         </div>
     );
