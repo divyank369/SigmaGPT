@@ -405,15 +405,17 @@
                 0 -3px 5px rgba(0, 0, 0, 0.05);
 }
 .inputBox.guest-input {
-    grid-template-columns: minmax(0, 1fr) 42px;
+    display: flex;
+    align-items: center;
 }
 .inputBox.guest-input textarea {
-    grid-column: 1;
+    flex: 1 1 auto;
+    width: auto;
     min-height: 56px;
 }
 .inputBox.guest-input #submit {
-    grid-column: 2;
-    grid-row: 1;
+    flex: 0 0 34px;
+    align-self: center;
 }
 /* Keep attachment and submit controls in their own columns beside the message text. */
 .image-upload-button {
