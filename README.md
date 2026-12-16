@@ -1,6 +1,8 @@
 # SigmaGPT
 
 SigmaGPT is a full-stack AI chat application with a React interface, an Express API, and MongoDB-backed conversation history. Assistant responses stream to the browser as they are generated, while each completed exchange is stored in the conversation thread.
+#link - https://sigmagpt-web-du8i.onrender.com
+
 
 ## Features
 
