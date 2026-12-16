@@ -9,7 +9,8 @@ import { apiFetch } from "./api";
 
 function App() {
     const [user, setUser] = useState(null);
-    const [view, setView] = useState("checking");
+    // Render guest mode immediately; restore an existing account when the API responds.
+    const [view, setView] = useState("guest");
     const [prompt, setPrompt] = useState("");
     // Random UUIDs avoid exposing creation time in client-generated thread IDs.
     const [currThreadId, setCurrThreadId] = useState(() => crypto.randomUUID());
